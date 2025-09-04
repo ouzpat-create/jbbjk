@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Énigme</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    input, button {
+      padding: 10px;
+      margin: 8px;
+      border-radius: 6px;
+      border: none;
+      font-size: 1rem;
+    }
+    button { cursor: pointer; }
+    #message {
+      margin-top: 18px;
+      font-size: 1.1rem;
+      color: #8ff08f;
+      display: none;
+      max-width: 700px;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <h1>Entre le mot de passe</h1>
+  <input id="password" type="password" placeholder="Mot de passe" autocomplete="off">
+  <button onclick="checkPassword()">Valider</button>
+  <p id="message"></p>
+
+  <script>
+    function checkPassword() {
+      const password = document.getElementById('password').value.trim();
+      const correctPassword = "MACRON"; // 🔑 Mot de passe
+
+      if (password === correctPassword) {
+        document.getElementById('message').style.display = 'block';
+        document.getElementById('message').textContent = 
+`🎉 Félicitations ! 🎉
+Tu es arrivé(e) à la **dernière étape** !
+
+https://zefergfer.vercel.app/
+
+Maintenant, pour découvrir qui je suis :
+Tu dois envoyer un **message vocal** qui dit :
+
+"On est en quelle salle pour la khôlle de demain s'il vous plaît ?"
+
+...mais **avec l'accent congolais** 🇨🇬.
+
+Courage ! 💪`;
+      } else {
+        alert("Mot de passe incorrect !");
+      }
+    }
+  </script>
+</body>
+</html>
